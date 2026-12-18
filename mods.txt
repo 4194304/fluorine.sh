@@ -1,0 +1,252 @@
+MODLIST
+
+1
+Skeletor's mod
+Various quality of life features for older versions
+b1.7.3
+ornithe
+Ornithe
+skeletorsmod
+assets/icon.png
+1E
+
+2
+A very fine mod
+The game breaking bug that plagued OptiFine until 1.1 but in the form of an Ornithe mod
+a1.0.1_01 - 1.1
+ornithe
+Ornithe
+veryfinemod
+modicons/veryfinemod.png
+2E
+
+3
+EGACraft
+Minecraft in EGA
+1.8.9
+resourcepack
+Resource Pack
+egacraft
+modicons/egacraft.png
+3E
+
+
+MODLISTE
+
+MODINFO/NULLMOD
+
+DESCRIPTION
+# YOU SHOULD NOT BE SEEING THIS
+something has gone horribly wrong
+DESCRIPTIONE
+
+MODINFOE/NULLMOD
+
+MODINFO/SKELETORSMOD
+
+DESCRIPTION
+# Skeletor's Mod
+This is my first ever Ornithe (technically Fabric) mod, and in that I have decided to make this a mod focused on simple quality of life fixes and features that I would want. 
+
+This is strictly my mod, so there may be some fixes, removals, or features you don't want. That's fine, but until get around to implementing a config system, you will have to disable the mixin(s) responsible for the features you don't want and recompile the mod.
+
+## Features
+Here are all of the features that you can find in this mod:
+* **Full block cacti rendering:**
+  This will break the default textures and texture packs whenever cacti is rendered unless you provide a texture that properly fills the 16x16 space for each face
+* **20% brightness floor:**
+  The darkness of beta resulted in genuine eye strain, however setting the brightness floor to 20% gets rid of the eye strain but gives roughly the same level of darkness as modern versions
+* **Fix for the world being fake past X/Z ±32000000**
+* **High distance jitter fix**
+* **No profiler chart in F3**
+* **Untruncated coordinates in F3**
+
+## Things that I could potentially implement in the future
+* Support for even older versions
+* Fix for world rendering at extremely high distances
+DESCRIPTIONE
+
+SCREENSHOTS
+1
+/screenshots/skeletorsmod/1.png
+Full block cacti
+Custom textures used to fill the gaps
+1E
+
+2
+/screenshots/skeletorsmod/2.png
+High distances
+With the fake chunk and jitter fixes, the game is technically playable at extremely high distances such as this, and in F3 the coordinates show the full number
+2E
+
+3
+/screenshots/skeletorsmod/3.png
+Midnight
+Thanks to the lighting fixes, you can finally see at night without straining your eyes
+3E
+
+4
+/screenshots/skeletorsmod/4.png
+20% brightness floor
+Just like modern versions, you can see somewhat in the dark, just not well, on top of that the profiler chart is completely gone
+4E
+SCREENSHOTSE
+
+CHANGELOG
+0.0.1: Initial release
+CHANGELOGE
+
+VERSIONS
+1
+0.0.1
+b1.7.3
+ornithe
+Ornithe
+09/28/26
+/mods/files/skeletorsmod-0.0.1.jar
+1E
+VERSIONSE
+
+MODINFOE/SKELETORSMOD
+
+MODINFO/EGACRAFT
+
+DESCRIPTION
+# EGAcraft
+EGAcraft is a resource pack that strictly limits the game to use CGA's set of 16 colors. While visually unpleasant, the game still manages to be familiar and playable.
+
+## Recommended settings
+**WARNING**: This pack requires OptiFine. If you choose to ignore this warning and decide to not use OptiFine, many things will break.
+
+To correctly experience the pack, alter the following settings:
+* Graphics: Fast
+* Smooth lighting: OFF
+* Brightness: Bright
+* Quality -> Connected textures: OFF
+* Quality -> Mipmapping: OFF
+* Details -> Alternate Blocks: OFF
+* Shader: (internal)
+* Shader -> Antialiasing: FXAA 2x
+
+For a more cohesive experience:
+* Fullscreen resolution: 320x200 (setting Shader -> Render Scale to 0.5x is also acceptable)
+* Max framerate: 20fps
+* 1 chunk render distance (edit options.txt)
+* Use the shader in the optional files and set Shader -> Antialiasing to OFF
+
+## Why does this exist?
+It is merely a product of pure boredom, like many of my other creations. The experience of playing with EGAcraft shatters the monotony of the normal game, and you will find it to be quite the spectacle.
+DESCRIPTIONE
+
+SCREENSHOTS
+1
+/screenshots/egacraft/1.png
+Extreme hills
+-
+1E
+
+2
+/screenshots/egacraft/2.png
+The Nether
+-
+2E
+
+3
+/screenshots/egacraft/3.png
+Night
+-
+3E
+
+4
+/screenshots/egacraft/4.png
+Spruce forest
+-
+4E
+SCREENSHOTSE
+
+CHANGELOG
+1.0: Initial release
+1.1: Removed block shading
+CHANGELOGE
+
+VERSIONS
+1
+1.0
+1.8.x
+resourcepack
+Resource Pack
+04/18/26
+/mods/files/egacraft-1.0.zip
+1E
+
+2
+1.1
+1.8.x
+resourcepack
+Resource Pack
+05/31/26
+/mods/files/egacraft-1.1.zip
+2E
+VERSIONSE
+
+MODINFOE/EGACRAFT
+
+
+
+MODINFO/VERYFINEMOD
+
+DESCRIPTION
+This mod does nothing aside from inducing the exact same bug in OptiFine that broke the game at high distances, and obviously OptiFine is not required to use this and should not be used with this
+
+**WARNING**: Although I have a disclosure on this, just to repeat it again, **DO NOT** use this mod if you are sensitive to flashing lights.
+DESCRIPTIONE
+
+SCREENSHOTS
+1
+/screenshots/veryfinemod/1.png
+1 million blocks out in Alpha 1.1.1
+-
+1E
+
+2
+/screenshots/veryfinemod/2.png
+2^22 in both directions
+it's a lot worse when you go in both directions
+2E
+
+3
+/screenshots/veryfinemod/3.png
+Corner Far Lands
+-
+3E
+
+4
+/screenshots/veryfinemod/4.png
+2^30
+By this point rendering is completely dead
+4E
+
+5
+/screenshots/veryfinemod/5.png
+2 billion in both directions
+there really isn't much to see
+5E
+
+SCREENSHOTSE
+
+CHANGELOG
+1.0: Initial release
+CHANGELOGE
+
+VERSIONS
+1
+1.0.0-a
+1.8.x
+ornithe
+Ornithe
+10/02/26
+/mods/files/veryfinemod-1.0.jar
+1E
+VERSIONSE
+
+MODINFOE/VERYFINEMOD
