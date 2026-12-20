@@ -1,0 +1,190 @@
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>New Tab</title>
+<style>
+body {
+	margin:0px;
+	background-color:black !important;
+	background-image:url("assets/background.jpg");
+	background-size: cover;
+	color:white;
+	font-family:"Helvetica Neue" !important;
+	overflow:hidden;
+	height: 110%;
+	background-repeat: no-repeat;
+}
+
+.background {
+	height: calc(100vh - 1px);
+	margin:0px;
+	display: flex;
+	flex-direction:column;
+	justify-content: center;
+	align-items: center;
+	border:1px solid rgba(255,255,255,0.2);
+	border-radius:0px 0px 6px 6px;
+	border-top:none;
+	backdrop-filter: blur(1vh) brightness(50%);
+}
+
+.searchbox {
+	color:black;
+	padding-left:16px;
+	padding-right:16px;
+	height:48px;
+	font-size:16px;
+	resize:none;
+	outline:none;
+	display:flex;
+	flex-direction:row;
+	align-items:center;
+	user-select:none;
+	box-sizing: border-box;
+	justify-self: center;
+}
+
+.searchlogo {
+	margin-bottom:50px;
+	display:flex;
+	flex-direction:row;
+	font-size:50px;
+	font-weight:200;
+	align-items:center;
+}
+.searchlogo img {
+	margin:16px;
+}
+.searchbox img {
+	margin:8px;
+	filter: invert(100%);
+}
+.searchcontainer {
+	border:1px solid transparent;
+	display:grid;
+	width: 500px;
+	background-color:white;
+	border-radius:8px;
+	border-bottom:2px solid rgba(0,0,0,0.25);
+}
+.searchbox,
+#floating {
+	grid-area: 1 / 1;
+	font-weight:300;
+}
+#floating {
+	background-color:transparent;
+	border:none;
+	outline:none;
+	padding-left:16px;
+	padding-right:16px;
+	font-size:16px;
+	color:black;
+	box-sizing: border-box;
+}
+
+.searchcontainer:has(#floating:focus) .searchbox img,
+.searchcontainer:has(#floating:focus) .searchbox p,
+.searchcontainer:has(#floating:not(:placeholder-shown)) .searchbox img,
+.searchcontainer:has(#floating:not(:placeholder-shown)) .searchbox p {
+	opacity: 0;
+	visibility: hidden;
+}
+
+@media screen and (max-width: 600px) {
+	.searchcontainer {
+		width:82vw;
+	}
+}
+@media screen and (max-width: 360px) {
+	.searchlogo img {
+		margin-left:0px;
+	}
+}
+
+@media screen and (max-width: 340px) {
+	.searchcontainer {
+		width:90vw;
+	}
+	#floating {
+		margin-left:8px;
+		margin-right:8px;
+		padding-left:0px;
+		padding-right:0px;
+	}
+	.searchlogo {
+		flex-direction:column;
+	}
+	.searchlogo img {
+		display:none;
+	}
+}
+</style>
+<style id="newstyle">
+body {
+	background-repeat: repeat, no-repeat, no-repeat;
+	background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/skeletor.png'),  linear-gradient(#000000, #12081d);
+	background-position: 0 0, calc(30% - 20px) calc(50% + 20px), 0 0;
+	background-size: cover, contain, 100% 100%;
+	background-attachment: fixed, fixed, fixed; 
+}
+.background {
+	backdrop-filter: none;
+}
+.searchlogo {
+	display:none;
+}
+.searchcontainer {
+	background-color:rgba(0,0,0,0.5);
+	border-color:rgba(255,255,255,0.2);
+	border-width:1px;
+}
+.searchbox {
+	color:white;
+}
+#floating {
+	color:white;
+}
+.searchbox img {
+	filter: none;
+}
+</style>
+	</head>
+	<body>
+		<div class="background">
+			<div class="searchlogo">
+				<img src="assets/logo.png" width=96px height=96px onerror="this.style.display='none'"></img>
+				<p>Start Page</p>
+			</div>
+			<div class="searchcontainer">
+				<div class="searchbox">
+					<img src="assets/search.png" width=16 height=16></img>
+					<p>Search</p>
+				</div>
+				<input id="floating" type="text" placeholder=" "></input>
+			</div>
+		</div>
+	</body>
+
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+		const params = new URLSearchParams(window.location.search);
+		const newstyle = document.getElementById("newstyle");
+		if (newstyle && window.location.hash !== "#skeletor") {
+			newstyle.remove();
+		}
+
+		const searchBox = document.querySelector("#floating");
+		searchBox.addEventListener("keydown", (event) => {
+			if (event.key === "Enter") {
+				const query = searchBox.value.trim();
+
+				if (query) {
+					window.location.href = "https://google.com/search?q=" + encodeURIComponent(query);
+				}
+			}
+		});
+	});
+</script>
+
+</html>
