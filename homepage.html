@@ -62,7 +62,7 @@ body {
 .searchcontainer {
 	border:1px solid transparent;
 	display:grid;
-	width: 500px;
+	width:50vw;
 	background-color:white;
 	border-radius:8px;
 	border-bottom:2px solid rgba(0,0,0,0.25);
@@ -89,6 +89,12 @@ body {
 .searchcontainer:has(#floating:not(:placeholder-shown)) .searchbox p {
 	opacity: 0;
 	visibility: hidden;
+}
+
+@media screen and (max-width: 1000px) {
+	.searchcontainer {
+		width:500px;
+	}
 }
 
 @media screen and (max-width: 600px) {
@@ -174,13 +180,45 @@ body {
 			newstyle.remove();
 		}
 
+		let validTlds = new Set();
+		fetch("assets/tlds.txt")
+			.then((response) => (response.ok ? response.text() : ""))
+			.then((text) => {
+				if (text) {
+					validTlds = new Set(
+						text
+							.split(/\r?\n/)
+							.map((line) => line.trim().toLowerCase())
+							.filter((line) => line && !line.startsWith("#"))
+					);
+				}
+			})
+			.catch((err) => console.warn("Couldn't read tlds.txt"));
+
+		function isBareDomain(input) {
+			if (/\s/.test(input)) return false;
+
+			const host = input.split(/[/?#]/)[0].toLowerCase();
+			const parts = host.split(".");
+			if (parts.length < 2 || parts.some((part) => !part)) return false;
+
+			const tld = parts[parts.length - 1];
+			return validTlds.has(tld);
+		}
+
 		const searchBox = document.querySelector("#floating");
 		searchBox.addEventListener("keydown", (event) => {
 			if (event.key === "Enter") {
 				const query = searchBox.value.trim();
 
 				if (query) {
-					window.location.href = "https://google.com/search?q=" + encodeURIComponent(query);
+					if (/^([a-z][a-z0-9+.-]*:\/\/\S+|about:\S+)/i.test(query)) {
+						window.location.href = query;
+					} else if (isBareDomain(query)) {
+						window.location.href = "https://" + query;
+					} else {
+						window.location.href = "https://google.com/search?q=" + encodeURIComponent(query);
+					}
 				}
 			}
 		});
