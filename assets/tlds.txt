@@ -1,0 +1,12 @@
+com
+org
+net
+io
+co
+edu
+gov
+dev
+app
+sh
+ca
+us
